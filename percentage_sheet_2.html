@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths(Arithmetic) - Percentage sheet-02</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        /* Question Card Styling */
+        .question-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap; /* Allows \n to render as line breaks */
+        }
+
+        .exam-tag {
+            color: #d97706; /* A subtle dark orange/gold color for the exam tag */
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* 2x2 Grid for Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: #374151;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Correct and Wrong States */
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Submit Section Styling */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .final-score-container {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>Maths(Arithmetic) - Percentage sheet-02</h1>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">124</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Complete data extracted from the provided PDF (English version only) with Exam Tags
+    const quizData = [
+        { question: "1. A government servant spends 76% of his income. If his income is increased by 14%, and his expenditure is increased by 10%, then find the percentage increase in his savings. (Correct to 2 decimal places)", exam: "(SSC GD 2023)", options: ["24.33%", "27.66%", "26.67%", "28.33%"], correct: 2 },
+        { question: "2. Anu spends 68% of her monthly income. If her monthly income increases by 20% and her monthly savings increase by 9 3/8% then the percentage increase in her monthly expenditure is:-", exam: "", options: ["20%", "32%", "25%", "22%"], correct: 2 },
+        { question: "3. Raghav spends 80% of his income. If his income increases by 12% and the savings decrease by 10%, then what will be the percentage increase in his expenditure?", exam: "", options: ["17.5", "22", "16", "20.5"], correct: 0 },
+        { question: "4. Sonu saves 15% of her income increases by 20% and she still saves the same amount as before, then what is the percentage increase in her expenditure?", exam: "", options: ["22.8", "23.5", "23.8", "24.2"], correct: 1 },
+        { question: "5. The income of Raju is 44.44% more than his expenditure. If his income increases by 60% and his expenditure increases by 70%, then his savings increase by 12000Rs. Find the difference between his initial expenditure and initial saving?", exam: "", options: ["40000", "36000", "32000", "48000"], correct: 0 },
+        { question: "6. The income of Raman is 91,700. He saves 25% of his income. If his income increases by 27% and expenditure increases by 40%, then his savings will:", exam: "(RRB NTPC 12th LEVEL 2025)", options: ["decrease by 22,751", "increase by 2,753", "increase by 2,754", "decrease by 22,753"], correct: 0 },
+        { question: "7. The salaries of P and Q together amount to 9,60,000. P and Q save 64% and 44%, respectively of their individual salaries. If P's expenditure is 1.5 times Q's expenditure, then what is the ratio of P's salary to Q's salary?", exam: "(SSC CGL 2024 Pre)", options: ["2:3", "7:3", "3:7", "3:2"], correct: 1 },
+        { question: "8. The sum of salaries of A and B is 43000. A spends 95% of his salary and B spends 80% of his salary. If their savings are the same, what is A's salary (in Rs)?", exam: "", options: ["10600", "8000", "35000", "34400"], correct: 3 },
+        { question: "9. The income of Amala is 20% more than that of Bimala and 20% less than that of Kamala. If Kamala's income goes down by 4% and Bimala's goes up by 10%, then the percentage by which Kamala's income would exceed Bimala's is nearest to.", exam: "", options: ["29", "32", "31", "28"], correct: 2 },
+        { question: "10. If the income tax is increased by 19%, the net income is reduced by 1%. The rate of income tax is", exam: "", options: ["6%", "4%", "5%", "7.2%"], correct: 2 },
+        { question: "11. If the income tax is increased by 22%, the net income is reduced by 3%. The rate of income tax is", exam: "", options: ["12%", "8%", "10%", "14.4%"], correct: 0 },
+        { question: "12. Fresh fruits contain 58% water and dry fruits contains 30% water. How much dry fruits can be obtained from 200kg of fresh fruits?", exam: "(SSC CGL 2017 PRE)", options: ["120", "150", "160", "140"], correct: 0 },
+        { question: "13. The population of a village is 12960. 7/12th of them are males and the rest females. 45% of the males are married. All marriages are monogamous and married people have their spouses living with them. What is percentage of females are married?", exam: "", options: ["45%", "60%", "63%", "72%"], correct: 2 },
+        { question: "14. In a city 40% of the man are married and 25% of women are married. Considering that nobody is married more than once. What percentage of population is married?", exam: "", options: ["28.4%", "30.8%", "33.33%", "36.66%"], correct: 1 },
+        { question: "15. Kalpana and Sudha got 621 and 522 marks, respectively, in the same examination. If Kalpana scored 69% marks, then what is the percentage of marks scored by Sudha?", exam: "", options: ["58%", "59%", "60%", "55%"], correct: 0 },
+        { question: "16. If 35% are the passing marks. A student gets 200 marks yet fails by 24 marks. What is the maximum marks?", exam: "", options: ["820", "560", "640", "680"], correct: 2 },
+        { question: "17. 48% of the total marks is required to pass an examination and 80% to get a First class with distinction. A student scored 817 marks and failed by 47 marks. How many marks should he secure to get First Class with distinction?", exam: "", options: ["1500", "1440", "1600", "1550"], correct: 1 },
+        { question: "18. If a student score 43% marks then he is failed by 72 marks, but when he scores 57% marks he is passed by 40 marks. Find passing %", exam: "", options: ["53%", "55%", "52%", "50%"], correct: 2 },
+        { question: "19. When a student scores 28% marks then he is failed by 58 marks. But when he scores 41% marks then he is failed with 6 marks. Find passing %", exam: "", options: ["42.5%", "43%", "40.66%", "41.5%"], correct: 0 },
+        { question: "20. A candidate scoring x% marks in an examination and fails by 'a' marks, while another candidate who scores y% marks gets 'b' marks more than the minimum required pass marks. What is the maximum marks for the examination?", exam: "", options: ["100(a+b)/(x-y)", "100(a-b)/(100(a-b))", "100(a+b)/(y-x)", "100(a-b)/(x-y)"], correct: 2 },
+        { question: "21. In the final examination, Bishnu scored 52% and Asha scored 64%. The marks obtained by Bishnu is 23 less, and that by Asha is 34 more than the marks obtained by Ramesh. The marks obtained by Geeta, who scored 84% is", exam: "", options: ["417", "357", "399", "439"], correct: 2 },
+        { question: "22. A student gets 66 marks more in French than what she got in German. Her German marks are 28% of the sum of her French and German marks. What are her French marks?", exam: "", options: ["108", "72", "120", "84"], correct: 0 },
+        { question: "23. In an examination, A obtained 10% more marks than B, B obtained 20% more marks than C and C obtained 32% less marks than D. If A obtained 272 more marks than C, then the marks obtained by B is:", exam: "", options: ["816", "850", "1020", "952"], correct: 2 },
+        { question: "24. In 2010, a library contained a total of 11500 books in two categories - fiction and non-fiction. In 2015, the library contained a total of 12760 books in these two categories. During this period, there was 10% increase in the fiction category while there was 12% increase in the non-fiction category. How many fiction books were in the library in 2015?", exam: "", options: ["6600", "6160", "6000", "5500"], correct: 2 },
+        { question: "25. The total salary of Gaurav and Azam in a company is Rs.47520. If the salary of Gaurav increases by 23% and Azam increases by 30% then their total salary would increase to Rs.59928. Find the salary of Gaurav?", exam: "", options: ["Rs.33528", "Rs.24600", "Rs.26400", "Rs.32200"], correct: 2 },
+        { question: "26. The present population of a village is 15280. If the number of males increases by 25% and the number of females increases by 15%, then the population will become 18428. The difference between present population of males and females in the village is:", exam: "", options: ["1840", "1380", "920", "2760"], correct: 0 },
+        { question: "27. John has scored 60% in statistics and 70% in mathematics. A weightage of 2 is given to statistics and a weightage of 4 is given to mathematics. Which of the following expressions represents the weighted average of the two scores?", exam: "(SSC MTS 2024)", options: ["2+60%x4+70%", "(2x60%+4x70%)/(2x4)", "(2x60%x4x70%)/(2+4)", "(2x60%+4x70%)/(2+4)"], correct: 3 },
+        { question: "28. The ratio of the number of boys and girls in a school is 7: 5. If 65% of the boys and 81% of the girls are scholarship holders, then the percentage of students, who do not get scholarship, is", exam: "", options: ["28 1/3%", "25%", "30 1/4%", "27 1/12%"], correct: 0 },
+        { question: "29. The total number of students in a school is 1400, out of which 35% of the students are girls and the rest are boys. If 80% of the boys and 90% of the girls passed in an annual examination, then the percentage of the students who failed is:", exam: "", options: ["17.4", "21.5", "15.8", "16.5"], correct: 3 },
+        { question: "30. The income of A is 40% more than that of B. If A got a 25% rise in his income and B got a 40% rise in his income then the percentage increase in the combined incomes of A and B is:", exam: "", options: ["31.25", "34.5", "28.25", "24.5"], correct: 0 },
+        { question: "31. The university has 750 faculty (male and female only) out of which the females are 60%. The average height of females is 162 cm and that of males is 168 cm. What is the average height of the faculty (in cm) of the university?", exam: "(SSC SELECTION POST XII GRADUATE LEVEL)", options: ["164.4", "166.4", "163.4", "161.4"], correct: 0 },
+        { question: "32. In a factory there are three types of Machine M1, M2 & M3 which produce 25%, 35% and 40% of the total products, respectively. M1, M2 & M3 produce 3%, 4% & 5% defective products, respectively. What is the percentage of non-defective products?", exam: "(ICAR Technician 2022)", options: ["96.95%", "95.55%", "95.85%", "98.55%"], correct: 2 },
+        { question: "33. In an examination a candidate had to sit for three papers A, B and C. The candidate secured 75% marks in paper A, 80% marks in Paper B, and 60% marks in paper C. If the weightage assigned to paper A, B and C were 40%, 50% and 10%, respectively, then find the weighted percentage of marks obtained by the candidate, when all the three papers were taken together?", exam: "(SSC CGL 2023)", options: ["74%", "76%", "75%", "77%"], correct: 1 },
+        { question: "34. A stock portfolio consists of four stocks. Stock A represents 20% of the portfolio and has a return of 6%. Stock B represents 30% of the portfolio and has a return of 8%. Stock C represents 20% of the portfolio and has a return of 4%. Stock D represents the remaining 30% of the portfolio and has a negative-return of 5%. What is the average return of the portfolio?", exam: "(SSC CGL 2024 PRE)", options: ["2.9%", "2.6%", "3.2%", "3.4%"], correct: 2 },
+        { question: "35. A person invests 35% of his income in mutual funds, 25% in fixed deposits, and the rest in recurring deposits. After 2 years, the mutual funds grow by 20%, fixed deposits by 10%, and recurring deposits by 15%. If his total income is 1,60,000, what is the total percentage return on his entire investment portfolio after 2 years?", exam: "(SSC CHSL PRE 2025)", options: ["15.5%", "15.25%", "14.75%", "16%"], correct: 0 },
+        { question: "36. The population of a district is 333000, out of which 213000 are males. 71% of the population is literate. If 71% males are literate, then what percentage of females are literate?", exam: "(SSC GD 2025)", options: ["68%", "69%", "74%", "71%"], correct: 3 },
+        { question: "37. The population of a district is 362000, out of which 181000 are males. 47% of the population is literate. If 35% males are literate, then what percentage of females are literate?", exam: "(RRB NTPC 12th LEVEL 2025)", options: ["58%", "61%", "59%", "62%"], correct: 2 },
+        { question: "38. The population of a district is 374000, out of which 170000 are males. 78% of the population is literate. If 72% males are literate, then what percentage of females are literate?", exam: "(RRB NTPC 12th LEVEL 2025)", options: ["81%", "85%", "83%", "80%"], correct: 2 },
+        { question: "39. A certain number of students from school X appeared in an examination and 20% students failed. From school Y, 130% more students than that from school X, appeared in the same examination. If 90% of the total number of students appeared from both the schools passed, then what is the percentage of students from school Y who failed (correct to one decimal place)?", exam: "", options: ["8.3%", "10%", "6.4%", "5.7%"], correct: 3 },
+        { question: "40. In a year, out of 240 games to be played, a cricket team wants to win 80% of them. Out of 65% of the games already played, the success rate was 75%. What should be the success rate for the remaining games to reach the target?", exam: "(ICAR Assistant 2022)", options: ["88.4%", "90.2%", "87.8%", "89.3%"], correct: 3 },
+        { question: "41. Forty per cent of the employees of a certain company are men, and 75% of the men earn more than Rs. 38,000 per year. If 48% of the company's employees earn more than Rs. 38,000 per year, what fraction of the women employed by the company earn less than or equal to Rs. 38,000 per year?", exam: "", options: ["2/3", "3/4", "4/5", "7/10"], correct: 3 },
+        { question: "42. The expenditure of Sudha is 175% more than her savings. If her expenditure decreases by 12% and savings increase by 40.5%, then by what percent does her income increase?", exam: "(SSC GD 2025)", options: ["4%", "5%", "2%", "7%"], correct: 2 },
+        { question: "43. The savings of Surbhi is 16% of her expenditure. If her income increases by 35% and the expenditure increases by 38%, then by what percentage do her savings increases/decrease?", exam: "", options: ["Decrease by 12.25%", "Increase by 22.5%", "Decrease by 13.9%", "Increase by 16.25%"], correct: 3 },
+        { question: "44. A saves 35% of his income. His income is increased by 20.1% and expenditure is increased by 25%. By what percentage does his saving increase or decrease?", exam: "", options: ["11% increase", "9% decrease", "13% increase", "14% decrease"], correct: 0 },
+        { question: "45. The monthly income of a person was Rs. 87,500 and his monthly expenditure was Rs. 50,000. Next year his income increased by 33% and his expenditure increased by 18%. The % increase in his savings was?", exam: "", options: ["48%", "53%", "61%", "50%"], correct: 1 },
+        { question: "46. The monthly income of Reena was Rs. 75,200 and her monthly expenditure was Rs. 22,500. Next, her income increased by 25% and her expenditure by 14%. Find the percentage increase in her savings (rounded off to 2 decimal places).", exam: "[SSC Selection Post (Phase-XII)]", options: ["28.25%", "30.75%", "29.70%", "34.80%"], correct: 2 },
+        { question: "47. A number is first increased by 30% and then decreased by 30%. What is the net percentage change?", exam: "(SSC CHSL PRE 2025)", options: ["9% decrease", "9% increase", "0%", "6% decrease"], correct: 0 },
+        { question: "48. The salary of Neeta is first increased by 13% and then it is decreased by 13%. What is the change in her salary?", exam: "(SSC GD 2023)", options: ["Increase of 1.69%", "Increase of 16.9%", "Decrease of 16.9%", "Decrease of 1.69%"], correct: 3 },
+        { question: "49. A number is first decreased by 28% and then increased by 28%. The number so obtained is 1176 less than the original number. Find the value of the original number.", exam: "", options: ["15000", "16000", "10000", "14000"], correct: 0 },
+        { question: "50. The price of a product is decreased by x% and then increased by x%. The final price becomes 10% less than the original.What is the value of x (approximately)?", exam: "(SSC CGL, CHSL 2025 PRE)", options: ["31.6", "33.6", "30.6", "39.6"], correct: 0 },
+        { question: "51. Two successive increases of 15% each, is by what percentage more than the two successive decreases of 12% each? (Rounded off to 2 decimal places)", exam: "", options: ["30.56%", "42.95%", "28.25%", "22.12%"], correct: 1 },
+        { question: "52. Two successive percentage decrease of 25% each is by what percentage less than two successive percentage increase of 25% each? (Round to two decimal places.", exam: "(SSC CGL 2024 Pre)", options: ["50%", "43.75%", "22.22%", "56.25%"], correct: 2 },
+        { question: "53. The price of an article is increased by r%. The new price was decreased by r% later. Now the latest price is Rs. 1, What was the original price of the article?", exam: "(SSC CGL 2023 PRE)", options: ["10000/(10000-r^2)", "10000", "(1-r^2)/100", "100/(100-r^2)"], correct: 0 },
+        { question: "54. The price of an A.C. is first increased by 16%, and later on, the price is decreased by 22% due to reduction in sales. Find the net percentage change in final price of the A.C.", exam: "", options: ["Decrease of 19.25%", "Decrease of 9.52%", "Increase of 9.52%", "Increase of 19.25%"], correct: 1 },
+        { question: "55. Ramnarayan's salary was reduced by 3 1/8% then, the reduced salary was increased by 7 2/5%. By what percentage (rounded off to two decimal places) is his new salary more/less as compared to his original salary?", exam: "(SSC CPO 2024)", options: ["3.03% less", "4.04% more", "4.04% less", "3.03% more"], correct: 1 },
+        { question: "56. A number is first increased by 16% and then increased by 14%. The number, so obtained, is now decreased by 30%. What is the net increase or decrease percent in the original number (nearest to an integer)?", exam: "", options: ["7% decrease", "No increase or decrease", "6% increase", "9% decrease"], correct: 0 },
+        { question: "57. The price of fuel decreases by 25%, 15% and 45% in three successive months, but increases by 65% in the fourth month. What is the percentage increase/decrease in the price of fuel in the fourth month as compared to its original price?", exam: "(RRB RPF SI 2024)", options: ["Increases by 38.95%", "Increases by 47.41%", "Decreases by 42.14%", "Decreases by 37.35%"], correct: 2 },
+        { question: "58. After two successive increments, a person's salary became 156.25% of the original salary. If the percentage increase in the second increment was equal to that in the first increment, then what was the percentage of each increment?", exam: "(SSC CHSL PRE 2025)", options: ["20%", "22%", "25%", "30%"], correct: 2 },
+        { question: "59. The price of an item is increased twice successively. The final price is 2,295 and initial price was 1,000. The percentage increment the second time was twice the percentage increment the first time. By what percentage was the price increased the second time?", exam: "(SSC CGL 2024 Pre)", options: ["35%", "65%", "70%", "25%"], correct: 2 },
+        { question: "60. Due to water crisis, 12% of the initial population left the town, and 25% of the remaining population left the town for pursuing jobs. If presently 660 people inhabit the town, what is the ratio of initial population to present population?", exam: "(IB ACIO GEADE-2 2025)", options: ["53:36", "57:40", "55:32", "50:33"], correct: 3 },
+        { question: "61. The present population of a city is 17,500. The population decreases by 12% in the first year and increases by 8% in the second year. Find the population after 2 years.", exam: "", options: ["16,632", "28,500", "15,350", "21,320"], correct: 0 },
+        { question: "62. Two years ago, population of a city was 15,62,500. The population increased by 4% in the first year and decreased by 4% in the second year. Find the present population", exam: "", options: ["15,60,000", "15,61,000", "15,63,000", "15,62,000"], correct: 0 },
+        { question: "63. The population of the city was 1,75,000 two years ago. If it had increased by 4% and 5% in the last two years, find the present population of the city.", exam: "(CHSL MAINS 2023)", options: ["1,89,200", "1,92,100", "1,93,200", "1,91,100"], correct: 3 },
+        { question: "64. The price of an electronic machine decreased by 5%, 10% and 15% during the first three years. What will be the value of the machine after three years, if initially the value of the machine was Rs 8000?", exam: "(SSC CHSL MAINS 2024)", options: ["Rs 5000", "Rs 6721", "Rs 7000", "Rs 5814"], correct: 3 },
+        { question: "65. The current population of a town is 15,250. It increases by 25% and 60% in two successive years but decreases by 57% in the third year. What is the population of the town at the end of the third year?", exam: "(RRB NTPC 12th LEVEL 2025)", options: ["13,110", "13,118", "13,115", "13,111"], correct: 2 },
+        { question: "66. The count of bacteria in a sample grows by 24% during the first hour. It decreases by15% during the next one hour and again decreases by 10% during the third hour. If the present count of bacteria in the sample is 55000, then what will be the net increase/decrease in the count of bacteria after three hours?", exam: "", options: ["Decrease, 2728", "Increase, 2728", "Decrease, 2827", "Increase, 2827"], correct: 2 },
+        { question: "67. The value of a motorcycle depreciates every year by 4%. What will be its value after 2 years, if its present value is 75,000?", exam: "", options: ["72,000", "70,120", "69,120", "69,000"], correct: 2 },
+        { question: "68. Two years ago, the population of a town was 9487500. Due to migration to big cities, it decreases every year at the rate of 8%. The present population of the town is:", exam: "(SSC CGL MAINS 2024)", options: ["9060110", "7060320", "8070120", "8030220"], correct: 3 },
+        { question: "69. The population of a city was 5000000 in 2020. The population grows 7.5% annually. The population in 2022 is", exam: "(SSC CHSL 2024)", options: ["5778125", "5875215", "5558875", "5887125"], correct: 0 },
+        { question: "70. In a laboratory, the count of bacteria in a certain experiment was increasing at the rate of 4.4% per hour. Find the count of bacteria at the end of 2 hours if the count was initially 8,05,00,000.", exam: "", options: ["8,44,39,855", "8,77,39,884", "8,77,39,848", "8,78,39,878"], correct: 2 },
+        { question: "71. Manish bought an air conditioner for Rs.46,875, its value is depreciating at the rate of 8% yearly. What will be the price of the air conditioner after 3 years?", exam: "(SSC GD 2023)", options: ["Rs. 33,786", "Rs. 32,245", "Rs. 36,501", "Rs. 35,602"], correct: 2 },
+        { question: "72. A district has 10,24,000 inhabitants. If the population increases at the rate 2.5% per annum, find the number of inhabitants at the end of three years.", exam: "(SSC CGL 2022)", options: ["11,20,736", "11,02,736", "10,75,840", "10,64,850"], correct: 1 },
+        { question: "73. The population of a town in the year 1956 was 2,07,300. If its population increased in two successive decades by 20% in each decade, the population of the town in the year 1976 was:", exam: "", options: ["2,98,513", "2,98,512", "2,98,511", "2,98,507"], correct: 1 },
+        { question: "74. The rate of annual growth of a city is 2%. If its population in the year 2020 was 1,50,000, then what would be its population in 2023?", exam: "", options: ["1,59,000", "1,59,181", "1,58,413", "1,58,765"], correct: 1 },
+        { question: "75. The population of a city is 225000. If the annual birth rate and death rates are 4.5% and 2.5%, respectively, calculate the increase in the population of the city after 2 years.", exam: "", options: ["9099", "9090", "9909", "9009"], correct: 1 },
+        { question: "76. A town has a present population of 2,40,000. Every year the population increases by a birth rate of 12% and decreases by a death rate of 7%. Find the population of the town at the end of 3 years.", exam: "(SSC CHSL PRE 2025)", options: ["2,92,500", "2,98,000", "2,77,830", "3,27,830"], correct: 2 },
+        { question: "77. The population of bacteria in a culture prepared in a lab is 8x10^8. Their birth and death rates per hour are 12.75% and 10.75% respectively. Find their population in the culture after 3 h.", exam: "", options: ["84,89,66,400", "84,89,44,600", "8,48,96,640", "88,48,96,460"], correct: 0 },
+        { question: "78. Amit gets 6% increase in his sale amount in the first year and 20% in the second year, with that his present sale is 254400, what was his sale (in Rs) two years ago?", exam: "(SSC CGL MAINS 2024)", options: ["200000", "180000", "212000", "240000"], correct: 0 },
+        { question: "79. The population of a small city decreased every year due to water contamination. The present population of the town is 1,39,650. Last year, the migration was 2%, and the year before last, it was 5%. What was the population of the city two years ago?", exam: "(IB ACIO GRADE-2 2025)", options: ["1,45,000", "1,50,000", "1,55,000", "1,25,000"], correct: 1 },
+        { question: "80. The population of a town is increases by 16 2/3% in Ist year, but decreases by 37 1/2% in 2nd year, increases by 57 1/7% in 3rd year. Then find the present population if after 3 years the population will become 275,000?", exam: "", options: ["240000", "250000", "200000", "225000"], correct: 0 },
+        { question: "81. A mask manufacturing company manufactured 'X' number of masks in 2018. It increased its manufacturing capacity by 30% in 2019 and further increased its manufacturing by 15% in 2020. In 2021, due to the machinery breakdown, its manufacturing declined by 40%. What is the value of 'X' if it manufactured 179400 masks in 2021?", exam: "(SSC CGL 2022)", options: ["180000", "230000", "200000", "210000"], correct: 2 },
+        { question: "82. The price of petrol increased by 8% on 1 April 22, when compared to the price as on 1 January 22. If it increased again by 5% on 31 September 22, what was the price of petrol (in Rs/ltr) on 1 January 22, if the price on 31 September 22 was Rs 96.39/ltr?", exam: "", options: ["85", "82", "86", "80"], correct: 0 },
+        { question: "83. The population of a town has increased by 5% at the end of the first year and decreased by 4% at the end of second year. If the population at the end of second year was 55,12,248, then the population at the beginning of first year was:", exam: "(ICAR Technician 2023)", options: ["55,72,950", "56,23,012", "54,68,500", "53,00,420"], correct: 2 },
+        { question: "84. 20% of the inhabitants of a village having died of malaria, a panic set in, during which 30% of the remaining inhabitants left the village. The population was then reduced to 12,000. What was the number of inhabitants initially (Consider integral part only)", exam: "(SSC CGL 2022)", options: ["21000", "21428", "30428", "21500"], correct: 1 },
+        { question: "85. Price of a one gram gold coin decreased by 10% on its initial price on Monday and increased by 20% on Tuesday and again increased by 8% on Wednesday, and 5% increase on Thursday. If the final price on Thursday is 5511.24, then the initial price (in Rs) of one gram gold coin on Monday was?", exam: "", options: ["4500", "4250", "4000", "5000"], correct: 0 },
+        { question: "86. The value of a machine depreciates at the rate of 12% per annum. If its present value is 1,16,160, then what was the value (in Rs) of the machine 2 years ago?", exam: "(ICAR Technician 2023)", options: ["1,30,000", "1,40,000", "1,60,000", "1,50,000"], correct: 3 },
+        { question: "87. The value of a machine decreases every year at the rate of 5%. If its present value is Rs411540, what was its value before 3 years ago?", exam: "", options: ["450000", "460000", "475000", "480000"], correct: 3 },
+        { question: "88. The population of a village increases by 6.25% every year. If the present population of the village is 4046, then what was its population 2 years ago?", exam: "", options: ["3584", "3456", "3328", "3648"], correct: 0 },
+        { question: "89. The population of a village increases at the rate of 25 per thousand annually. If the present population is 84050, what was the population two years ago?", exam: "", options: ["82,000", "81,000", "81,200", "80,000"], correct: 3 },
+        { question: "90. A person, while trading the shares of a particular company, observes that its price has gone down by 10% from the previous day. In anticipation increment on the next day, he holds it for the next day. But the share price further falls down by another 8% of the previous day. Then he sells his shares and gets Rs. 12,420. How much could he have saved had he sold it the previous day?", exam: "[SSC Selection Post (Phase-XII)]", options: ["Rs. 1,260", "Rs. 1,220", "Rs. 1,080", "Rs. 1,140"], correct: 2 },
+        { question: "91. What will be the difference in population 3 years ago and 2 years ago of a town whose current population of 2,60,000 is increasing at a rate of 25% every year?", exam: "(RRB NTPC GRADUATE LEVEL 2025 CBT-1)", options: ["33,280", "32,530", "33,630", "32,730"], correct: 0 },
+        { question: "92. The population of a place increased to 50,000 from 2016 to 2018 at the rate of 6% per annum, and continued the same trend for the next 3 years. If A is the population in 2016 and B is the population in 2020, both are approximated to the next possible integers, then the value of B - A is:", exam: "(SSC CGL MAINS 2024)", options: ["11680", "16270", "13220", "12850"], correct: 0 },
+        { question: "93. Three years ago, Raman's salary was 45000. His salary is increased by 10 percent, A percent and 20 percent in first, second and third year respectively. Raman's present salary is 83160. What is the value of A?", exam: "", options: ["40", "30", "50", "54"], correct: 0 },
+        { question: "94. Population of a city named Gotham in end 2016 was 80000 which was increased by 26% and 22.22% in year 2017 and 2018 respectively in year 2019 joker killed so many people and there was a certain percentage decrease in population. Again in year 2020 population was increased by 36.36%. If population of city Gotham at the end of 2020 is 1.05 lakhs, find by how much% population of city has decreased in year 2019?", exam: "(SBI PO 2020)", options: ["37.5%", "33.33%", "47 2/3%", "30%"], correct: 0 },
+        { question: "95. Lata bought a second-hand scooter for 30,000. The value of the scooter depreciates at an annual rate of x%. If its value after 2 years is 20,667, find the value of x.", exam: "(SSC GD 2023)", options: ["19", "16", "17", "18"], correct: 2 },
+        { question: "96. The value of washing machine depreciated from Rs 40960 to Rs 21970 in 3 years. Find the yearly rate depreciation?", exam: "(SSC CPO 2023)", options: ["18.75%", "16.25%", "20%", "25%"], correct: 0 },
+        { question: "97. The income of a company increases by x% per year. If its income is 31,25,000 in the year 2019, and the income in 2017 was 20,00,000, then what is the value of x?", exam: "", options: ["18", "15", "20", "25"], correct: 3 },
+        { question: "98. The production of bottles rose to 26000 from 16000 in 2 years. Find the rate of growth per annum.", exam: "(SSC CGL 2025 PRE)", options: ["26.47%", "37.47%", "28.47%", "27.47%"], correct: 3 },
+        { question: "99. At the beginning of day 1 of a month, Rajesh has 500 eggs. He sells 20% of the eggs by the end of the day and added b% of the eggs at the beginning of the next day and sold 20% of the eggs at the end of the next day. This pattern continued up to the end of the third day of the month when he is left with 1024 eggs. The value of b is equal to:", exam: "(SSC CHSL PRE 2024)", options: ["220", "10", "500", "100"], correct: 3 },
+        { question: "100. The price of a commodity is increased by 36% and the quantity purchased is decreased by 30%. What is the percentage increase/decrease in the amount spent on the commodity?", exam: "", options: ["6%, Increase", "4.8%, Increase", "6%, Decrease", "4.8%, Decrease"], correct: 3 },
+        { question: "101. In a company, all employees are getting equal wages. If the number of employees is increased by 20% and their wages per head are decreased by 18%, what is the percentage decrease in total wages?", exam: "(SSC CGL 2024 PRE)", options: ["2.4%", "1%", "1.6%", "1.4%"], correct: 2 },
+        { question: "102. Basir's working hours per day were increased by 15% and his wages per hour were increased by 20%. By how much percent did his daily earnings increase?", exam: "", options: ["35", "38", "36", "40"], correct: 1 },
+        { question: "103. When the price of an item was reduced by 35%, then its sale was increased by x%. If there is an increase of 17% in the receipt of the revenue, then the value of x will be:", exam: "", options: ["84", "80", "60", "75"], correct: 1 },
+        { question: "104. If the length of a rectangle is increased by 13% and the breadth of the rectangle is decreased by 8%, then percentage change in the area of the rectangle will be:", exam: "", options: ["5.4% decreased", "1.2% increased", "3.96% increased", "4.06% increased"], correct: 2 },
+        { question: "105. Aswin bought a new plot which need to be fenced immediately, due to this the length as well as the breadth of the rectangular working place is reduced by 14%. Find the % decrease in the area.", exam: "(UP S.I. 29/11/2021 Morning)", options: ["26.04%", "24.04%", "18.04%", "20.04%"], correct: 0 },
+        { question: "106. If the area of a square is decreased by 19%, then the diagonal of the square is decreased by:", exam: "", options: ["10%", "15%", "5%", "12%"], correct: 0 },
+        { question: "107. The radius of a circle in increased so that its circumference increases by 15%. The area of the circle will increase by", exam: "(CDS 2017)", options: ["31.25%", "32.25%", "33.25%", "34%"], correct: 1 },
+        { question: "108. In a triangle height is increased by 37.5% and base is increased by 45.45%. then find the percentage increase in area of triangle?", exam: "", options: ["200%", "100%", "125%", "150%"], correct: 1 },
+        { question: "109. The base of a triangle is increased by 40%. By what percentage (correct to two decimal places) should its height be increased so that the area increases by 60%?", exam: "", options: ["14.29%", "20.01%", "15.54%", "18.62%"], correct: 0 },
+        { question: "110. The length, breadth and height of a room in the shape of a cuboid are increased by 15%, 20% and 30% respectively. Find the percentage change in the volume of the cuboid.", exam: "(UP S.I. 24/11/2021 Afternoon)", options: ["79.4% increase", "79.4% decrease", "83.4% increase", "83.4% decrease"], correct: 0 },
+        { question: "111. If each side of a cube is decreased by 12%, then the percentage decrease in its surface area is:", exam: "", options: ["25.66%", "22.56%", "26.54%", "28.23%"], correct: 1 },
+        { question: "112. If each side of a cube is increased by 15%, then the volume of the cube will increase by: (Consider integral part only)", exam: "", options: ["45%", "52%", "42%", "35%"], correct: 1 },
+        { question: "113. If the radius of a sphere is increased by 16 2/3%, then by what per cent would its surface area increase (correct to one decimal place)?", exam: "", options: ["34.8%", "36.1%", "33.9%", "35.6%"], correct: 1 },
+        { question: "114. The radius of a spherical balloon is inflated from 3.5 cm to 4.9 cm by pushing air into it. What is the percentage increase in the volume of the original balloon?", exam: "", options: ["74.4%", "73.6%", "173.6%", "174.4%"], correct: 3 },
+        { question: "115. The diameter of a sphere is increased by 140%. By what percent will its volume increase?", exam: "", options: ["1282.4%", "1382.4%", "274.4%", "174.4%"], correct: 0 },
+        { question: "116. Volume of a sphere is increased by 119.7% when its radius is increased then find % change in TSA of sphere?", exam: "", options: ["61.29%", "69%", "96%", "82.25%"], correct: 1 },
+        { question: "117. The radius of a cylinder is increased by 120% and its height is decreased by 40%. What is the percentage increase in its volume?", exam: "", options: ["180.6%", "212.8%", "190.4%", "175.4%"], correct: 2 },
+        { question: "118. The radius and height of a cylinder are increased by 3% each. What will be the approximate % change in volume?", exam: "", options: ["8.16%", "9.27%", "9.68%", "9.83%"], correct: 1 },
+        { question: "119. If the radius of the base of a right circular cylinder is decreased by 18% and its height is increased by 141%, then what is the percentage increase (closest integer) in its volume?", exam: "(RRB NTPC 12th LEVEL 2025)", options: ["43%", "62%", "92%", "74%"], correct: 1 },
+        { question: "120. If the radius of the cylinder is increased by 25%, then by how much percent the height must be decreased, so that the volume of the cylinder increases by 32% only?", exam: "", options: ["14.73", "16.65", "15.52", "15.76"], correct: 2 },
+        { question: "121. Volume of a cylinder is increased by 43% when its height is reduced by 15 5/13% then find % change in CSA of cylinder?", exam: "", options: ["15%", "13%", "10%", "12%"], correct: 2 },
+        { question: "122. The radius and height of a right circular cone is increased by 25%. Find the increase in percentage of the volume of the cone (rounded off to 2 decimal places).", exam: "(CHSL MAINS 2023)", options: ["94.31%", "95.31%", "94.51%", "93.51%"], correct: 1 },
+        { question: "123. If the height of a regular right pyramid with a square base is increased by 20% and the side length of its base is decreased by 10%, what is the percentage change in its volume?", exam: "(SSC CPO 2025)", options: ["2.8% decrease", "1.2% increase", "2.8% increase", "No change"], correct: 0 },
+        { question: "124. An Gujrati employee Ramu got promotion, due to this his Salary is increased by 26 2/3%. But due to his inconsistency in work his salary reduced by Rs. 2550. Ramu was transferred to Delhi for a project so his salary is again increased by 12.5%. Now his current salary is Rs. 15300. Find his initial income?", exam: "", options: ["Rs.12750", "Rs.15750", "Rs.11250", "Rs.12000"], correct: 0 }
+    ];
+
+    let currentScore = 0;
+    const totalQuestions = quizData.length;
+    const labels = ["A. ", "B. ", "C. ", "D. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalQuestions;
+
+    // Render all questions to the DOM
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        // Append exam tag if it exists
+        if (data.exam) {
+            questionText.innerHTML = `${data.question} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerText = data.question;
+        }
+        
+        card.appendChild(questionText);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "options-grid";
+
+        const feedbackBox = document.createElement("div");
+        feedbackBox.className = "feedback-box";
+
+        data.options.forEach((optionText, oIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = labels[oIndex] + optionText;
+
+            btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+            
+            optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedbackBox);
+        quizListElement.appendChild(card);
+    });
+
+    // Function to handle answer selection
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is ${labels[correctIndex]} ${data.options[correctIndex]}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    // Function to show the final score when Submit is clicked
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        // Optional: Scroll down smoothly to show the final score
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
